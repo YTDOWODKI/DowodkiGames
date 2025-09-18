@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dowodki Games - Oficjalna Strona</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  text-align: center;
+  background: #0f0f0f;
+  overflow-x: hidden;
+  position: relative;
+}
+/* Neonowy grid */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 200%; height: 200%;
+  background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: -1;
+  animation: moveGrid 60s linear infinite;
+}
+@keyframes moveGrid { 0% { transform: translate(0,0); } 100% { transform: translate(-50px,-50px); } }
+/* Header */
+header {
+  background: #e50914;
+  padding: 30px 20px;
+  text-align: center;
+  animation: pulseHeader 2s infinite;
+}
+header h1 { margin:0; font-size:3rem; }
+@keyframes pulseHeader {
+  0%,100% { text-shadow:0 0 10px #fff,0 0 20px #e50914,0 0 30px #ff0000; }
+  50% { text-shadow:0 0 20px #fff,0 0 40px #e50914,0 0 60px #ff0000; }
+}
+/* Menu */
+nav {
+  background: #222;
+  padding: 10px;
+  text-align: center;
+  position: sticky; top:0; z-index:100;
+}
+nav a {
+  margin:0 15px;
+  color:#fff;
+  text-decoration:none;
+  font-size:1.2rem;
+  transition:0.3s;
+  position:relative;
+}
+nav a::after {
+  content:'';
+  display:block;
+  height:2px;
+  background:#e50914;
+  transition:width .3s;
+  width:0;
+  margin-top:5px;
+}
+nav a:hover::after { width:100%; }
+nav a:hover { color:#e50914; }
+/* Sekcje */
+section {
+  padding:60px 20px;
+  text-align:center;
+  max-width:1000px;
+  margin:auto;
+}
+iframe {
+  width:80%; max-width:800px; height:450px;
+  border-radius:10px; border:none;
+  box-shadow:0 0 20px #e50914;
+  transition:transform 0.3s;
+}
+iframe:hover { transform:scale(1.05); }
+/* Przyciski */
+.buttons a {
+  display:inline-block;
+  margin:10px;
+  padding:12px 25px;
+  background:#e50914;
+  color:#fff;
+  text-decoration:none;
+  border-radius:10px;
+  font-size:1.2rem;
+  transition:0.3s;
+  box-shadow:0 0 10px #ff0000,0 0 20px #e50914;
+}
+.buttons a i { margin-right:8px; }
+.buttons a:hover {
+  background:#ff2a2a;
+  box-shadow:0 0 20px #ff2a2a,0 0 40px #e50914;
+  transform:scale(1.1);
+}
+/* Liczniki */
+.counters {
+  display:flex;
+  justify-content:center;
+  gap:50px;
+  margin-top:30px;
+  flex-wrap:wrap;
+}
+.counter-box {
+  background: rgba(255,255,255,0.05);
+  padding: 20px 30px;
+  border-radius:15px;
+  font-size:1.5rem;
+  min-width:150px;
+}
+.counter-number { font-size:2rem; color:#e50914; }
+/* Galeria */
+.gallery {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  margin-top:30px;
+}
+.gallery a {
+  position:relative;
+  display:block;
+  width:250px;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 0 15px #e50914;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.gallery a img { width:100%; display:block; }
+.gallery a:hover {
+  transform:scale(1.05);
+  box-shadow:0 0 25px #ff2a2a,0 0 50px #e50914;
+}
+/* Subskrybuj baner */
+#subscribe-banner {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#e50914;
+  padding:15px 25px;
+  border-radius:15px;
+  box-shadow:0 0 20px #ff2a2a,0 0 40px #e50914;
+  display:none;
+  z-index:200;
+  font-size:1.2rem;
+}
+#subscribe-banner a { color:#fff; text-decoration:none; font-weight:bold; }
+/* Footer */
+footer { background:#222; padding:20px; text-align:center; margin-top:30px; font-size:0.9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Dowodki Games 🎮</h1>
+  <p>Oficjalna strona kanału YouTube @kanalDowodkiGames</p>
+</header>
+
+<nav>
+  <a href="#home">🏠 Strona główna</a>
+  <a href="#about">👤 O mnie</a>
+  <a href="#videos">🎥 Filmy</a>
+  <a href="#social">🌍 Social media</a>
+  <a href="#partners">🤝 Współpraca</a>
+  <a href="#contact">📩 Kontakt</a>
+</nav>
+
+<section id="home">
+  <h2>Witaj na oficjalnej stronie Dowodki Games!</h2>
+  <p>Tu znajdziesz wszystkie informacje o moim kanale, filmy i linki do social mediów 🚀</p>
+  <div class="counters">
+    <div class="counter-box">Subskrybenci<br><span class="counter-number" id="subs">43</span></div>
+    <div class="counter-box">Wyświetlenia<br><span class="counter-number" id="views">11218</span></div>
+    <div class="counter-box">Filmy<br><span class="counter-number" id="videos-count">50</span></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>O mnie</h2>
+  <p>Cześć! Tu Dowodki Games. Tworzę materiały o grach, rozgrywkach i ciekawostkach gamingowych. Subskrybuj mój kanał i bądź na bieżąco!</p>
+  <div class="buttons">
+    <a href="https://www.youtube.com/@kanalDowodkiGames" target="_blank"><i class="fab fa-youtube"></i> Subskrybuj teraz!</a>
+  </div>
+</section>
+
+<section id="videos">
+  <h2>Najpopularniejszy film</h2>
+  <iframe src="https://www.youtube.com/embed/a6CH-2LqQTo" title="Dowodki Games - Najpopularniejszy film"></iframe>
+
+  <h3>Polecane filmy</h3>
+  <div class="gallery">
+    <a href="https://www.youtube.com/watch?v=a6CH-2LqQTo" target="_blank">
+      <img src="https://img.youtube.com/vi/a6CH-2LqQTo/hqdefault.jpg" alt="Film 1">
+    </a>
+    <a href="https://www.youtube.com/watch?v=0uSkvfSGwNw" target="_blank">
+      <img src="https://img.youtube.com/vi/0uSkvfSGwNw/hqdefault.jpg" alt="Film 2">
+    </a>
+    <a href="https://www.youtube.com/watch?v=9rRrixC0Vvg" target="_blank">
+      <img src="https://img.youtube.com/vi/9rRrixC0Vvg/hqdefault.jpg" alt="Film 3">
+    </a>
+  </div>
+</section>
+
+<section id="social">
+  <h2>Znajdziesz mnie też tutaj 👇</h2>
+  <div class="buttons">
+    <a href="https://www.youtube.com/@kanalDowodkiGames" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+    <a href="https://facebook.com/DowodkiGames" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
+    <a href="https://www.tiktok.com/@tiktokdowodkigames" target="_blank"><i class="fab fa-tiktok"></i> TikTok</a>
+  </div>
+</section>
+
+<section id="partners">
+  <h2>🤝 Współpraca</h2>
+  <p>Współpracuję z innymi twórcami – razem tworzymy jeszcze lepsze materiały!</p>
+  <div class="buttons">
+    <a href="https://www.youtube.com/@Tuteczek_oficjalnykana%C5%82" target="_blank"><i class="fab fa-youtube"></i> Kanał Tuteczek</a>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Kontakt</h2>
+  <p>Masz pytania, propozycje współpracy? Napisz do mnie!</p>
+  <div class="buttons">
+    <a href="mailto:dawidszalczynski2011@gmail.com"><i class="fas fa-envelope"></i> Wyślij e-mail</a>
+  </div>
+</section>
+
+<!-- Baner subskrypcji -->
+<div id="subscribe-banner">
+  🔔 <a href="https://www.youtube.com/@kanalDowodkiGames" target="_blank">Subskrybuj Dowodki Games!</a>
+</div>
+
+<footer>
+  <p>© 2025 Dowodki Games. Wszelkie prawa zastrzeżone.</p>
+</footer>
+
+<script>
+// Animacja liczników od 0 do wartości
+function animateCounter(id, end) {
+  let el = document.getElementById(id);
+  let count = 0;
+  let step = Math.ceil(end / 100);
+  let interval = setInterval(() => {
+    count += step;
+    if(count >= end){ count = end; clearInterval(interval); }
+    el.textContent = count.toLocaleString();
+  }, 20);
+}
+animateCounter("subs",43);
+animateCounter("views",11218);
+animateCounter("videos-count",50);
+
+// Pokaż baner subskrypcji po 5s
+setTimeout(() => {
+  document.getElementById("subscribe-banner").style.display = "block";
+}, 5000);
+</script>
+
+</body>
+</html>
