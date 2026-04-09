@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Raspberry Pi Poradnik</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #FFFFFF;
+        color: #000000;
+        line-height: 1.7;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1, h2 {
+        text-align: center;
+        color: #FF0000;
+        margin-top: 20px;
+    }
+
+    .columns {
+        display: flex;
+        justify-content: space-around;
+        margin: 20px 10px;
+    }
+
+    .column {
+        width: 45%;
+    }
+
+    .center-box {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border: 2px solid #FF0000;
+        padding: 20px;
+        margin: 30px auto;
+        width: 800px;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+    }
+
+    .important {
+        color: #FF0000;
+        font-weight: bold;
+    }
+
+    .steps, .code-example {
+        background-color: #fff4f4;
+        border: 1px solid #FF0000;
+        padding: 15px 20px;
+        border-radius: 10px;
+        max-width: 700px;
+        margin: 15px auto;
+        font-family: monospace;
+    }
+
+    .steps li, .code-example li {
+        margin-bottom: 10px;
+    }
+
+    .code-example {
+        overflow-x: auto;
+    }
+
+    ul {
+        margin-left: 20px;
+    }
+
+</style>
+</head>
+<body>
+
+<h1 class="important">Jak Zbudować Robota z Silnikami i Raspberry Pi</h1>
+
+<div class="columns">
+    <div class="column">
+        <p>
+            Nauczysz się, jak podłączyć <span class="important">Raspberry Pi</span> do silników za pomocą <span class="important">mostka H (L298N)</span> i sterować nimi w Pythonie.
+        </p>
+    </div>
+
+    <div class="column">
+        <p>
+            Twój robot będzie mógł jechać do przodu, do tyłu i zatrzymywać się, reagując na Twoje polecenia.
+        </p>
+    </div>
+</div>
+
+<div class="center-box">
+
+    <h2 class="important">Mostek H (L298N)</h2>
+    <p>
+        Mostek H pozwala kontrolować kierunek i prędkość silników DC. Dzięki niemu Raspberry Pi może:
+        <ul>
+            <li>Jechać do przodu</li>
+            <li>Cofać się</li>
+            <li>Zatrzymać silnik</li>
+        </ul>
+    </p>
+
+    <h2 class="important">Raspberry Pi</h2>
+    <p>
+        Raspberry Pi to mały komputer, który steruje elektroniką i uruchamia kod Python. Możesz go połączyć z mostkiem H i silnikami, aby stworzyć robota.
+    </p>
+
+    <h2 class="important">Jak połączyć Raspberry Pi z mostkiem H i silnikami</h2>
+    <ul>
+        <li><span class="important">GPIO17 (IN1)</span> → IN1 mostka H (sterowanie kierunkiem silnika)</li>
+        <li><span class="important">GPIO27 (IN2)</span> → IN2 mostka H (sterowanie kierunkiem silnika)</li>
+        <li><span class="important">GPIO22 (ENA)</span> → ENA mostka H (PWM, kontrola prędkości)</li>
+        <li><span class="important">GND Raspberry Pi</span> → GND mostka H (wspólna masa)</li>
+        <li><span class="important">VCC mostka H</span> → zasilanie silników (5V lub 12V w zależności od silników)</li>
+        <li>Silniki → wyjścia OUT1 i OUT2 mostka H</li>
+    </ul>
+
+    <h2 class="important">Przykładowy kod w Pythonie</h2>
+    <p>Wciśnij <span class="important">'w'</span> aby jechać do przodu, <span class="important">'x'</span> aby zatrzymać silniki:</p>
+
+    <div class="code-example">
+<pre>
+import RPi.GPIO as GPIO
+import time
+
+GPIO.setmode(GPIO.BCM)
+
+IN1 = 17
+IN2 = 27
+ENA = 22
+
+GPIO.setup(IN1, GPIO.OUT)
+GPIO.setup(IN2, GPIO.OUT)
+GPIO.setup(ENA, GPIO.OUT)
+
+pwm = GPIO.PWM(ENA, 100)
+pwm.start(0)
+
+try:
+    while True:
+        cmd = input("Wciśnij 'w' aby jechać do przodu, 'x' aby zatrzymać: ")
+        if cmd.lower() == 'w':
+            GPIO.output(IN1, GPIO.HIGH)
+            GPIO.output(IN2, GPIO.LOW)
+            pwm.ChangeDutyCycle(80)
+            print("Silnik jedzie do przodu!")
+        elif cmd.lower() == 'x':
+            GPIO.output(IN1, GPIO.LOW)
+            GPIO.output(IN2, GPIO.LOW)
+            pwm.ChangeDutyCycle(0)
+            print("Silnik zatrzymany")
+except KeyboardInterrupt:
+    print("Koniec programu")
+finally:
+    pwm.stop()
+    GPIO.cleanup()
+</pre>
+    </div>
+
+    <h2 class="important">Instrukcja krok po kroku</h2>
+    <div class="steps">
+        <ol>
+            <li>Podłącz Raspberry Pi do zasilania, monitora i klawiatury.</li>
+            <li>Zainstaluj Raspberry Pi OS.</li>
+            <li>Podłącz mostek H do Raspberry Pi i silników zgodnie z listą powyżej.</li>
+            <li>Sprawdź, czy masa (GND) mostka i Raspberry Pi są połączone.</li>
+            <li>Uruchom Python i wpisz powyższy kod.</li>
+            <li>Wciśnij 'w', aby silniki jechały do przodu, 'x', aby zatrzymać.</li>
+            <li>Testuj i eksperymentuj z różnymi wartościami PWM dla zmiany prędkości silników.</li>
+        </ol>
+    </div>
+
+</div>
+
+</body>
+</html>
